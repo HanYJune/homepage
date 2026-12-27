@@ -21,19 +21,19 @@ async function record(request, env) {
   const now = Date.now();
   // 한 IP 는 한 시간에 20번까지만 저장해 도배를 막습니다.
   await env.DB.prepare(
-    `INSERT INTO visits (time, ip, country, network, page, referrer)
-     SELECT ?1, ?2, ?3, ?4, ?5, ?6 WHERE (SELECT COUNT(*) FROM visits WHERE ip = ?2 AND time > ?7) < 20`
-  ).bind(now, ip, request.cf?.country || "", request.cf?.asOrganization || "", cut(body.page, 200), cut(body.referrer, 300), now - 3600e3).run();
+    `INSERT INTO visits (time, ip, country, region, city, network, page, referrer)
+     SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8 WHERE (SELECT COUNT(*) FROM visits WHERE ip = ?2 AND time > ?9) < 20`
+  ).bind(now, ip, request.cf?.country || "", request.cf?.region || "", request.cf?.city || "", request.cf?.asOrganization || "", cut(body.page, 200), cut(body.referrer, 300), now - 3600e3).run();
   return new Response(null, { status: 204 });
 }
 
 async function list(env) {
   const { results } = await env.DB.prepare("SELECT * FROM visits ORDER BY time DESC LIMIT 500").all();
   const time = t => new Date(t).toLocaleString("sv-SE", { timeZone: "Asia/Seoul" });
-  const rows = results.map(r => `<tr>${[time(r.time), r.ip, r.country, r.network, r.page, r.referrer].map(v => `<td>${esc(v)}</td>`).join("")}</tr>`).join("");
+  const rows = results.map(r => `<tr>${[time(r.time), r.ip, r.country, [...new Set([r.city, r.region])].filter(Boolean).join(", "), r.network, r.page, r.referrer].map(v => `<td>${esc(v)}</td>`).join("")}</tr>`).join("");
   return new Response(`<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Visits</title>
 <style>body{font:14px/1.5 system-ui;margin:24px}table{border-collapse:collapse}th,td{text-align:left;padding:6px 12px;border-bottom:1px solid #ddd}</style>
-<h1>최근 방문 ${results.length}건</h1><table><tr><th>시간 (KST)<th>IP<th>국가<th>네트워크<th>페이지<th>유입 경로</tr>${rows}</table>`,
+<h1>최근 방문 ${results.length}건</h1><table><tr><th>시간 (KST)<th>IP<th>국가<th>지역 (추정)<th>네트워크<th>페이지<th>유입 경로</tr>${rows}</table>`,
     { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'" } });
 }
 
