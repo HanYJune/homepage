@@ -55,10 +55,10 @@ ul{list-style:none;padding:0}
 .me{display:flex;gap:clamp(20px,2.4vw,28px);align-items:flex-start}
 .me img{flex:none;width:clamp(180px,16vw,220px);aspect-ratio:4/5;object-fit:cover}
 @media(max-width:560px){.me{flex-direction:column}.me img{width:200px}}
-.ri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px 48px;font-size:20px;line-height:1.4}
-.info{margin-top:clamp(40px,6vw,72px);padding-top:28px;border-top:1px solid var(--line)}
+.ri{display:grid;gap:12px;font-size:20px;line-height:1.4}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;margin-top:clamp(40px,6vw,72px);padding-top:28px;border-top:1px solid var(--line)}
 .info h2{font-weight:400}
-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 48px;margin:0}
+dl{display:grid;gap:16px;margin:0}
 dd{margin:4px 0 0;font-size:20px;line-height:1.4;overflow-wrap:anywhere}
 dd a{text-decoration-thickness:1px;text-underline-offset:5px}dd a:hover{color:var(--red)}
 .note{margin-top:14px;color:var(--soft);font-size:16px}
@@ -96,7 +96,7 @@ footer h2{font-size:34px}
 footer p{flex-basis:100%;font-size:14px;color:#b9b09a}
 footer .ls>*{color:#b9b09a}footer .ls a{color:var(--bg)}
 @media(max-width:860px){
- .hero{grid-template-columns:minmax(0,1fr)}
+ .hero,.info{grid-template-columns:minmax(0,1fr)}
  html{scroll-padding-top:80px}
  header{grid-template-columns:1fr auto;top:-60px}
  nav{grid-column:1/-1;grid-row:2;justify-content:space-between}
@@ -164,8 +164,8 @@ const views = {
       <div class="about"><div class="tag m">About</div><div class="me">${SITE.portrait ? `<img src="${esc(SITE.portrait)}" alt="Portrait of ${esc(SITE.name)}">` : ""}<div>${paras(SITE.about)}</div></div></div></section>
       <section><div class="bar m"><span>The latest</span></div>
       ${p ? item("publications", "Publications", p.title, p.venue, p.image) : ""}${e ? item("education", "Education", e.degree, e.school) : ""}${b ? item("blog", "Blog", b.title, b.date) : ""}${note("Blog entries are samples.")}</section></div>
-      <section class="info"><h2 class="tag m">Research interest</h2><ul class="ri">${SITE.interests.map(i => `<li>${esc(i)}</li>`).join("")}</ul></section>
-      <section class="info"><h2 class="tag m">Contact info</h2><dl>${SITE.contact.map(c => `<div><dt class="m">${esc(c.label)}</dt><dd>${c.url ? `<a href="${esc(c.url)}">${esc(c.value)}</a>` : esc(c.value)}</dd></div>`).join("")}</dl></section>`;
+      <div class="info"><section><h2 class="tag m">Research interest</h2><ul class="ri">${SITE.interests.map(i => `<li>${esc(i)}</li>`).join("")}</ul></section>
+      <section><h2 class="tag m">Contact info</h2><dl>${SITE.contact.map(c => `<div><dt class="m">${esc(c.label)}</dt><dd>${c.url ? `<a href="${esc(c.url)}">${esc(c.value)}</a>` : esc(c.value)}</dd></div>`).join("")}</dl></section></div>`;
   },
   publications: () => {
     const years = [...new Set(SITE.publications.map(p => p.year))].sort((a, b) => b - a);
