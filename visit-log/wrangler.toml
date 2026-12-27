@@ -1,0 +1,15 @@
+name = "visit-log"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# 홈페이지 주소에서 https://도메인 까지만 (뒤에 / 나 경로 없이)
+SITE_ORIGIN = "https://hanyjune.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "visit-log"
+database_id = "c7b8ac6d-e1e6-4f37-a816-0d14a2782c96"
+
+[triggers]
+crons = ["0 18 * * *"]

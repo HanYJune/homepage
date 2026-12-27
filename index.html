@@ -91,6 +91,7 @@ b{font-weight:700}
 footer{background:var(--ink);color:var(--bg);padding:clamp(36px,5vw,64px) 0}
 footer>div{max-width:1240px;margin:auto;padding:0 max(16px,3vw);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 48px}
 footer h2{font-size:34px}
+footer p{flex-basis:100%;font-size:14px;color:#b9b09a}
 footer .ls>*{color:#b9b09a}footer .ls a{color:var(--bg)}
 @media(max-width:860px){
  .hero,.about{grid-template-columns:minmax(0,1fr)}
@@ -118,7 +119,7 @@ footer .ls>*{color:#b9b09a}footer .ls a{color:var(--bg)}
   <a class="btn m" id="contactBtn" href="#contact">Contact</a>
 </header>
 <main id="main" tabindex="-1"></main>
-<footer id="contact"><div><h2>Get in touch</h2><div class="ls m" id="links"></div></div></footer>
+<footer id="contact"><div><h2>Get in touch</h2><div class="ls m" id="links"></div><p id="privacy" hidden>This site records each visit (IP address, time, country, network, page and referring site) to understand its traffic. Records are deleted after about 30 days.</p></div></footer>
 
 <script src="content.js"></script>
 <script>
@@ -236,6 +237,10 @@ $("contactBtn").addEventListener("click", e => { e.preventDefault(); $("contact"
 document.querySelectorAll('a[href="#personal"]').forEach(a => a.addEventListener("click", () => { if (page === "home") setTimeout(() => scrollTo({top: 0})); }));
 addEventListener("hashchange", show);
 show();
+if (SITE.visitLog) {
+  $("privacy").hidden = false;
+  if (location.protocol.startsWith("http")) navigator.sendBeacon(SITE.visitLog, JSON.stringify({page: location.pathname + location.hash, referrer: document.referrer}));
+}
 }
 </script>
 </body>

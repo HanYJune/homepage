@@ -5,6 +5,9 @@ const SITE = {
   sample: true,
   updated: "Updated December 2026",
 
+  // 방문 기록 서버(visit-log 폴더) 주소. 비워 두면 아무것도 기록하지 않고 안내 문구도 숨깁니다.
+  visitLog: "https://visit-log.yongjuni2000.workers.dev/",
+
   // 글씨체: "Inter" (기본) 또는 "Newsreader" (부후보)
   font: "Inter",
 
