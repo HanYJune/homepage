@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Yongjun Han</title>
-<meta name="claude:search" content="Personal profile homepage of Yongjun Han on one scrolling page with four sections: Personal, Publications, Education and Blog. A menu that stays at the top jumps to each one. Visitors read a short biography, browse papers and posts, and find contact links. Styled like a printed weekly journal, with cream paper, clean sans-serif headlines and an illustrated night library.">
+<meta name="claude:search" content="Personal profile homepage of Yongjun Han on one scrolling page with four sections: Personal, Publications, Education and Blog. A menu that stays at the top jumps to each one. Visitors read a short biography, browse papers and posts, and find contact links. Styled like a printed weekly journal, with cream paper and clean sans-serif headlines.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,8 +35,7 @@ main{width:100%;max-width:1240px;margin:0 auto;flex:1 0 auto;padding:clamp(28px,
 .tag{display:flex;align-items:center;gap:12px;margin-bottom:20px;color:var(--red)}
 .tag::before{content:"";width:28px;height:1px;background:currentColor}
 .hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,4vw,48px)}
-.pic{width:100%;aspect-ratio:3/2;object-fit:cover;background:#17120d}
-.hero h1{margin:28px 0 14px}
+.hero h1{margin:0 0 14px}
 .lead{font-size:20px;line-height:1.5;color:var(--soft);max-width:60ch}
 .touch{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px}
 .touch h2{font-size:23px;margin-right:8px}
@@ -49,11 +48,14 @@ main{width:100%;max-width:1240px;margin:0 auto;flex:1 0 auto;padding:clamp(28px,
 .th img{width:100%;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply}
 .item h2{font-size:23px;margin:4px 0}
 a:hover>div>h2,.row a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
-.about{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,4vw,48px);margin-top:clamp(40px,6vw,72px);padding-top:28px;border-top:1px solid var(--line)}
+.about{margin-top:clamp(36px,4vw,48px);padding-top:28px;border-top:1px solid var(--line)}
 .about p+p,.post p+p{margin-top:1em}
 .about div>p,.post>p{max-width:64ch}
 ul{list-style:none;padding:0}
-.about li{padding:12px 0;border-bottom:1px solid var(--line);font-size:20px}
+.me{display:flex;gap:clamp(20px,2.4vw,28px);align-items:flex-start}
+.me img{flex:none;width:clamp(180px,16vw,220px);aspect-ratio:4/5;object-fit:cover}
+@media(max-width:560px){.me{flex-direction:column}.me img{width:200px}}
+.ri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px 48px;font-size:20px;line-height:1.4}
 .info{margin-top:clamp(40px,6vw,72px);padding-top:28px;border-top:1px solid var(--line)}
 .info h2{font-weight:400}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 48px;margin:0}
@@ -94,7 +96,7 @@ footer h2{font-size:34px}
 footer p{flex-basis:100%;font-size:14px;color:#b9b09a}
 footer .ls>*{color:#b9b09a}footer .ls a{color:var(--bg)}
 @media(max-width:860px){
- .hero,.about{grid-template-columns:minmax(0,1fr)}
+ .hero{grid-template-columns:minmax(0,1fr)}
  html{scroll-padding-top:80px}
  header{grid-template-columns:1fr auto;top:-60px}
  nav{grid-column:1/-1;grid-row:2;justify-content:space-between}
@@ -146,34 +148,6 @@ const books = (x0, x1, y, h, seed) => {
   }
   return s;
 };
-const shelves = () => {
-  let s = "";
-  [[20,190],[210,390],[410,580]].forEach(([a, b], i) => {
-    s += `<rect x="${a - 10}" y="0" width="${b - a + 20}" height="290" fill="#0f0b08"/>`;
-    [62,138,214,290].forEach((y, j) => s += books(a, b, y, 60, 7 + i * 31 + j * 13) + `<rect x="${a - 10}" y="${y}" width="${b - a + 20}" height="7" fill="#3a2517"/>`);
-  });
-  return s;
-};
-const library = `<svg class="pic" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a library desk at night, with an open laptop, books and a red lamp">
-<defs>
-<radialGradient id="g" cx="430" cy="290" r="330" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0a0705" stop-opacity="0"/><stop offset="1" stop-color="#0a0705" stop-opacity=".88"/></radialGradient>
-<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdf9a" stop-opacity=".6"/><stop offset="1" stop-color="#ffc469" stop-opacity=".08"/></linearGradient>
-<linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4826"/><stop offset="1" stop-color="#2a180e"/></linearGradient>
-<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3d2"/><stop offset="1" stop-color="#e6bd7c"/></linearGradient>
-</defs>
-<rect width="600" height="400" fill="#17100b"/>${shelves()}
-<rect width="600" height="400" fill="url(#g)"/>
-<path d="M0 312H600V400H0Z" fill="url(#d)"/><path d="M0 312H600v3H0Z" fill="#b87a45"/>
-<path d="M404 190 300 330H540L462 190Z" fill="url(#b)"/><ellipse cx="420" cy="334" rx="124" ry="13" fill="#ffcf82" opacity=".34"/>
-<path d="M500 332V226L444 160" fill="none" stroke="#8e2f22" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="500" cy="226" r="6" fill="#c4513d"/><path d="M468 338q0-12 32-12t32 12Z" fill="#a83c2b"/>
-<path d="M398 192q2-42 38-46 32 0 32 46Z" fill="#b3412f"/><path d="M398 192q2-42 38-46-20 14-20 46Z" fill="#dd6d53"/><ellipse cx="433" cy="192" rx="35" ry="5" fill="#ffe7ae"/>
-<path d="M262 252h118l12 78H274Z" fill="#3b352d"/><path d="M268 258h106l10 66H279Z" fill="url(#s)"/>
-<g stroke="#8a6b42" stroke-width="3" stroke-linecap="round"><path d="M284 274h48M286 285h74M288 296h66M290 307h38"/></g>
-<path d="M274 330H392l24 13H262Z" fill="#8d8271"/><path d="M262 343H416v4H262Z" fill="#4b4439"/>
-<g><rect x="112" y="322" width="118" height="17" rx="2" fill="#7a2f24"/><rect x="122" y="305" width="104" height="17" rx="2" fill="#3f4a3c"/><rect x="116" y="291" width="98" height="14" rx="2" fill="#a07a42"/><path d="M222 325h8v11h-8zM218 308h8v11h-8zM207 293h7v10h-7z" fill="#ecdcb5"/></g>
-<path d="M104 289q30-16 60-3 30-13 62 1l-2 5q-30-10-60 1-30-11-58 1Z" fill="#f0dfb6"/>
-</svg>`;
 const th = (bg, body) => `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${bg}"/>${body}</svg>`;
 const thumbs = {
   publications: th("#8a4a26", `<path d="M0 66 100 48V100H0Z" fill="#5a2d17"/><path d="m30 24 46 8-9 56-46-8Z" fill="#3d1e10"/><path d="m27 18 46 8-9 56-46-8Z" fill="#f3e6c6"/><g stroke="#8b7650" stroke-width="2.5"><path d="m34 30 30 5M32 41l32 6M31 48l32 6M30 55l32 6M28 62l20 4"/></g>`),
@@ -185,12 +159,12 @@ const item = (id, tag, title, meta, image) => `<a class="item" href="#${id}">${i
 const views = {
   personal: () => {
     const p = SITE.publications[0], e = SITE.education[0], b = SITE.posts[0];
-    return `<div class="tag m">Personal</div><div class="hero"><section>${SITE.photo ? `<img class="pic" src="${esc(SITE.photo)}" alt="${esc(SITE.name)}">` : library}
-      <h1>${own(SITE.headline)}</h1><p class="lead">${own(SITE.intro)}</p>
-      <div class="touch"><h2>Get in touch</h2>${SITE.links.filter(l => l.url).map(l => `<a class="btn m" href="${esc(l.url)}">${esc(l.label)}</a>`).join("")}</div></section>
+    return `<div class="tag m">Personal</div><div class="hero"><section><h1>${own(SITE.headline)}</h1><p class="lead">${own(SITE.intro)}</p>
+      <div class="touch"><h2>Get in touch</h2>${SITE.links.filter(l => l.url).map(l => `<a class="btn m" href="${esc(l.url)}">${esc(l.label)}</a>`).join("")}</div>
+      <div class="about"><div class="tag m">About</div><div class="me">${SITE.portrait ? `<img src="${esc(SITE.portrait)}" alt="Portrait of ${esc(SITE.name)}">` : ""}<div>${paras(SITE.about)}</div></div></div></section>
       <section><div class="bar m"><span>The latest</span></div>
       ${p ? item("publications", "Publications", p.title, p.venue, p.image) : ""}${e ? item("education", "Education", e.degree, e.school) : ""}${b ? item("blog", "Blog", b.title, b.date) : ""}${note("Blog entries are samples.")}</section></div>
-      <div class="about"><div><div class="tag m">About</div>${paras(SITE.about)}</div><div><div class="tag m">Research interest</div><ul>${SITE.interests.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div></div>
+      <section class="info"><h2 class="tag m">Research interest</h2><ul class="ri">${SITE.interests.map(i => `<li>${esc(i)}</li>`).join("")}</ul></section>
       <section class="info"><h2 class="tag m">Contact info</h2><dl>${SITE.contact.map(c => `<div><dt class="m">${esc(c.label)}</dt><dd>${c.url ? `<a href="${esc(c.url)}">${esc(c.value)}</a>` : esc(c.value)}</dd></div>`).join("")}</dl></section>`;
   },
   publications: () => {

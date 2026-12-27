@@ -11,8 +11,8 @@ const SITE = {
   // 글씨체: "Inter" (기본) 또는 "Newsreader" (부후보)
   font: "Inter",
 
-  // 사진: 이 폴더에 파일을 넣고 "photo.jpg" 처럼 적으면 일러스트 대신 표시됩니다.
-  photo: "",
+  // About 글 옆에 나오는 프로필 사진. 비워 두면 글만 나옵니다.
+  portrait: "images/portrait.jpg",
   headline: "Hello, I’m Yongjun Han",
   intro: "This is my corner of the web: the papers I write, the places I have studied, and notes on what I am learning along the way.",
   about: [
